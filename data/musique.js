@@ -19,7 +19,7 @@ const MUSIQUE = [
     titre: "Révèle-nous Jésus",
     annee: "",
     aVenir: true,
-    note: "Projet de sortie de Noël",
+    note: "",
     pochette: "",
     apple: "", spotify: "", deezer: "", youtube: "",
     titres: []

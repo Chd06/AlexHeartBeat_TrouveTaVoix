@@ -150,6 +150,8 @@ function introuvable(zone, quoi, url, lien) {
 
 const RENDU = {
   accueil() {
+    $("#eventail").innerHTML = CONFIG.eventail.map((id) => MUSIQUE.find((s) => s.id === id)).filter(Boolean)
+      .map((s) => `<li><a href="${urlSortie(s)}">${pochette(s)}</a></li>`).join("");
     const albums = MUSIQUE.filter((s) => s.type === "album").slice(0, 2);
     $("#apercu-musique").innerHTML = albums.map((s) => `<a class="apercu-album" href="${urlSortie(s)}">${pochette(s)}
       <span class="apercu-album-titre">${txt(s.titre)}</span><span>${txt(s.annee)}</span></a>`).join("");
@@ -237,8 +239,8 @@ const RENDU = {
   },
 
   offres() {
-    $("#liste-offres").innerHTML = OFFRES.map((o) => `<li class="offre" id="${o.id}">
-      <div class="offre-tete"><h2>${txt(o.nom)}</h2><p class="offre-accroche">${txt(o.accroche)}</p></div>
+    const fiche = (o) => `<li class="offre" id="${o.id}">
+      <div class="offre-tete"><h3>${txt(o.nom)}</h3><p class="offre-accroche">${txt(o.accroche)}</p></div>
       <div class="offre-corps">
         ${o.texte ? `<p>${txt(o.texte)}</p>` : ""}
         ${o.points.length ? `<ul class="points">${o.points.map((p) => `<li>${txt(p)}</li>`).join("")}</ul>` : ""}
@@ -247,7 +249,10 @@ const RENDU = {
       </div>
       <div class="offre-tarif"><p>${tarif(o)}${o.unite ? `<span>${txt(o.unite)}</span>` : ""}</p>
         <a class="bouton" href="contact.html?offre=${o.id}" aria-label="${o.prix ? "Choisir cette offre" : "Demander un devis"} : ${txt(o.nom)}">${o.prix ? "Choisir cette offre" : "Demander un devis"}</a></div>
-    </li>`).join("");
+    </li>`;
+    for (const groupe of ["voix", "projets"]) {
+      $(`#offres-${groupe}`).innerHTML = OFFRES.filter((o) => o.groupe === groupe).map(fiche).join("");
+    }
     const cible = location.hash && document.getElementById(location.hash.slice(1));
     if (cible) cible.scrollIntoView();
   },
@@ -275,7 +280,6 @@ const RENDU = {
     if (livre) f.elements.message.value = `Bonjour,\n\nJe souhaite commander le livre « ${livre.titre} ».\n`;
     if (offre) document.body.dataset.univers = "voix";
     $("#adresse").innerHTML = lienEmail();
-    if (!EMAIL_PROVISOIRE) $("#aide-email").hidden = false;
     const reseaux = liensReseaux("reseau");
     if (reseaux) $("#reseaux").innerHTML = reseaux;
     else $("#suivre").remove();
@@ -285,7 +289,6 @@ const RENDU = {
       const v = (nom) => f.elements[nom].value.trim();
       const vide = ["nom", "message"].find((nom) => !v(nom));
       if (vide) { f.elements[vide].value = ""; f.reportValidity(); return; }
-      if (EMAIL_PROVISOIRE) { $("#etat-envoi").textContent = "Maquette\u00a0: envoi non activé"; return; }
       const corps = `Nom : ${v("nom")}\nE-mail : ${v("email")}\nOffre : ${v("offre")}\n\n${v("message")}`.replace(/\r?\n/g, "\r\n");
       location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`${v("offre")}, demande de ${v("nom")}`)}&body=${encodeURIComponent(corps)}`;
       $("#etat-envoi").textContent = "Votre messagerie s’ouvre avec le message prérempli : il reste à l’envoyer. Si rien ne s’ouvre, écrivez directement à l’adresse indiquée sur cette page.";

@@ -1,9 +1,10 @@
 /* RÉGLAGES DU SITE : le seul fichier où figurent les coordonnées.
    Un champ laissé vide ("") n'est pas affiché sur le site. */
 const CONFIG = {
-  email: "contact@example.com", // ← adresse provisoire, à remplacer
-  // Tant que cette adresse provisoire est en place, le site affiche « Adresse à venir »
-  // et le formulaire n'envoie rien.
+  email: "contact@alexheartbeat.example",
+
+  // Pochettes en éventail en haut de l'accueil : 5 identifiants de data/musique.js, de gauche à droite.
+  eventail: ["inebranlable", "il-y-a-de-lespoir", "ton-regne", "encore-une-fois", "bon-papa"],
 
   reseaux: {
     "Instagram": "https://www.instagram.com/alexheartbeat_off",
