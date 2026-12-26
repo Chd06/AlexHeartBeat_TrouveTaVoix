@@ -4,122 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Alex'HeartBeat et Trouve Ta Voix</title>
-  <meta name="description" content="Deux univers : les créations d'Alex'HeartBeat, musique et livres, et l'accompagnement vocal et artistique Trouve Ta Voix.">
-  <meta property="og:title" content="Alex'HeartBeat et Trouve Ta Voix">
-  <meta property="og:description" content="Deux univers : les créations d'Alex'HeartBeat, musique et livres, et l'accompagnement vocal et artistique Trouve Ta Voix.">
+  <title>Alex’Heartbeat | Créer, transmettre, partager</title>
+  <meta name="description" content="L’univers d’Alex’Heartbeat : créations musicales et livres, prestations artistiques et accompagnement vocal Trouve Ta Voix.">
+  <meta property="og:title" content="Alex’Heartbeat | Créer, transmettre, partager">
+  <meta property="og:description" content="L’univers d’Alex’Heartbeat : créations musicales et livres, prestations artistiques et accompagnement vocal Trouve Ta Voix.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#5a0f24">
+  <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="data/config.js"></script>
-  <script src="js/layout.js"></script>
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=2.0.0">
+  <script src="js/layout.js?v=2.0.0" defer></script>
+  <script src="js/pages.js?v=2.0.0" defer></script>
 </head>
-<body data-page="accueil" data-univers="alex">
+<body data-page="accueil">
   <site-entete></site-entete>
   <noscript><p class="cadre section">Ce site a besoin de JavaScript pour afficher ses contenus. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
 
   <main id="contenu" tabindex="-1">
     <section class="ouverture">
+      <!-- Emplacement photo : renseignez "photo_accueil" dans data/configuration.json.
+           Sans photo, le rideau éclairé reste seul en scène. -->
+      <div class="scene" id="photo-accueil" aria-hidden="true"></div>
+      <div class="cadre ouverture-texte">
+        <h1>Alex’Heartbeat</h1>
+        <p class="devise">Créer <span>·</span> Transmettre <span>·</span> Partager</p>
+      </div>
+    </section>
+    <nav class="cadre portes" aria-label="Les trois espaces">
+      <ul class="cartes">
+        <li><a class="carte " href="creations.html">
+          <img class="carte-visuel" src="images/visuels/vinyle.svg" alt="" width="900" height="700">
+          <span class="carte-texte"><span class="carte-nom">Créations</span>
+          <span class="carte-liste">Albums&nbsp;· Singles&nbsp;· Livres&nbsp;· Méditations&nbsp;· Autres</span></span>
+        </a></li>
+        <li><a class="carte " href="prestations.html">
+          <img class="carte-visuel" src="images/visuels/scene.svg" alt="" width="900" height="700">
+          <span class="carte-texte"><span class="carte-nom">Prestations</span>
+          <span class="carte-liste">Coaching&nbsp;· Concerts&nbsp;· Ateliers&nbsp;· Entraînement&nbsp;· Autres</span></span>
+        </a></li>
+        <li><a class="carte " href="echanges.html">
+          <img class="carte-visuel" src="images/visuels/velours.svg" alt="" width="900" height="700">
+          <span class="carte-texte"><span class="carte-nom">Échanges</span>
+          <span class="carte-liste">Contact&nbsp;· Projets&nbsp;· Accompagnement</span></span>
+        </a></li>
+      </ul>
+    </nav>
+    <section class="mille">
       <div class="cadre">
-        <div class="barres" aria-hidden="true">
-          <i style="--c:#5a0f24;--h:32%;--d:2.20s;--r:-0.00s"></i>
-          <i style="--c:#681f2a;--h:37%;--d:2.70s;--r:-0.37s"></i>
-          <i style="--c:#752f2f;--h:47%;--d:3.20s;--r:-0.74s"></i>
-          <i style="--c:#834034;--h:57%;--d:2.45s;--r:-1.11s"></i>
-          <i style="--c:#91503a;--h:57%;--d:2.95s;--r:-1.48s"></i>
-          <i style="--c:#9e6040;--h:77%;--d:2.20s;--r:-1.85s"></i>
-          <i style="--c:#ac7045;--h:72%;--d:2.70s;--r:-2.22s"></i>
-          <i style="--c:#ba804a;--h:85%;--d:3.20s;--r:-0.19s"></i>
-          <i style="--c:#c89150;--h:93%;--d:2.45s;--r:-0.56s"></i>
-          <i style="--c:#d5a156;--h:77%;--d:2.95s;--r:-0.93s"></i>
-          <i style="--c:#e3b15b;--h:100%;--d:2.20s;--r:-1.30s"></i>
-          <i style="--c:#d9af5f;--h:85%;--d:2.70s;--r:-1.67s"></i>
-          <i style="--c:#cfac62;--h:88%;--d:3.20s;--r:-2.04s"></i>
-          <i style="--c:#c4aa66;--h:89%;--d:2.45s;--r:-0.01s"></i>
-          <i style="--c:#baa86a;--h:66%;--d:2.95s;--r:-0.38s"></i>
-          <i style="--c:#b0a66e;--h:76%;--d:2.20s;--r:-0.75s"></i>
-          <i style="--c:#a6a371;--h:61%;--d:2.70s;--r:-1.12s"></i>
-          <i style="--c:#9ca175;--h:54%;--d:3.20s;--r:-1.49s"></i>
-          <i style="--c:#919f79;--h:48%;--d:2.45s;--r:-1.86s"></i>
-          <i style="--c:#879c7c;--h:36%;--d:2.95s;--r:-2.23s"></i>
-          <i style="--c:#7d9a80;--h:32%;--d:2.20s;--r:-0.20s"></i>
+        <h2>Une voix, mille possibles…</h2>
+        <p class="chapeau">Un univers de créations, d’expression artistique et de partage. Musique, livres et accompagnement vocal, portés par une même passion.</p>
+        <div class="actions">
+          <a class="bouton" href="creations.html">Découvrir les créations</a>
+          <a class="bouton bouton-contour" href="echanges.html">Parler de votre projet</a>
         </div>
-        <h1><span>Quand le cœur bat,</span> <span>la voix s’élève</span></h1>
-        <p class="chapeau">Musique, livres et accompagnement vocal : deux univers, une même passion.</p>
-        <ul class="eventail" id="eventail"></ul>
-      </div>
-    </section>
-    <div class="duo">
-      <section class="duo-face univers-alex">
-        <div class="duo-texte">
-          <h2>Alex'HeartBeat</h2>
-          <p class="chapeau">Un univers de créations, d’expression artistique et de partage.</p>
-          <div class="actions">
-            <a class="bouton" href="musique.html">Écouter la musique</a>
-            <a class="bouton bouton-contour" href="livres.html">Découvrir les livres</a>
-          </div>
-        </div>
-      </section>
-      <div class="duo-onde">
-        <site-onde></site-onde>
-        <site-onde sens="vertical"></site-onde>
-      </div>
-      <section class="duo-face univers-voix">
-        <div class="duo-texte">
-          <h2>Trouve Ta Voix</h2>
-          <p class="chapeau duo-phrases"><span>Révèle ton potentiel vocal. </span><span>Développe ton identité artistique. </span><span>Donne vie à tes projets.</span></p>
-          <div class="actions"><a class="bouton" href="trouve-ta-voix.html">Voir les offres</a></div>
-        </div>
-      </section>
-    </div>
-
-    <section class="cadre section">
-      <h2>Nos créations</h2>
-      <div class="creations">
-        <article class="creation">
-          <div class="creation-visuel" id="apercu-musique"></div>
-          <h3>Musique</h3>
-          <p>Albums et singles gospel, chrétiens et contemporains.</p>
-          <a class="bouton" href="musique.html">Voir la musique</a>
-        </article>
-        <article class="creation">
-          <div class="creation-visuel" id="apercu-livres"></div>
-          <h3>Livres</h3>
-          <p>Découvrez les livres d’Alex'HeartBeat.</p>
-          <a class="bouton" href="livres.html">Voir les livres</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="bande">
-      <div class="cadre section">
-        <h2>Actualités musicales</h2>
-        <ul class="grille grille-trois" id="actualites"></ul>
-      </div>
-    </section>
-
-    <section class="offres-accueil univers-voix">
-      <div class="cadre section">
-        <h2>Les offres Trouve Ta Voix</h2>
-        <ul class="apercu-offres" id="apercu-offres"></ul>
-        <p><a class="bouton" href="trouve-ta-voix.html">Comparer les offres</a></p>
-      </div>
-    </section>
-
-    <section class="appel">
-      <div class="cadre section">
-        <h2>Vous avez un projet ? On en parle ensemble.</h2>
-        <a class="bouton" href="contact.html">Nous contacter</a>
       </div>
     </section>
   </main>
 
   <site-pied></site-pied>
-  <script src="data/musique.js"></script>
-  <script src="data/livres.js"></script>
-  <script src="data/offres.js"></script>
-  <script src="js/pages.js"></script>
 </body>
 </html>

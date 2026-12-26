@@ -1,0 +1,213 @@
+{
+  "creations": [
+    {
+      "id": "revele-nous-jesus",
+      "type": "single",
+      "titre": "Révèle-nous Jésus",
+      "date": "",
+      "sortie_apres": "",
+      "a_venir": true,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "",
+      "lien": "",
+      "spotify": "",
+      "deezer": "",
+      "apple_music": "",
+      "youtube": "",
+      "titres": []
+    },
+    {
+      "id": "encore-une-fois",
+      "type": "single",
+      "titre": "Encore une fois",
+      "date": "2026",
+      "sortie_apres": "ton-regne",
+      "a_venir": false,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/96/41/92/9641926e-caed-25b1-e06d-3175af6379f1/cover.jpg/600x600bf-60.jpg",
+      "lien": "",
+      "spotify": "https://open.spotify.com/album/6BQfVFG86I1IX1kWJ1v59J",
+      "deezer": "https://www.deezer.com/album/1050743062",
+      "apple_music": "https://music.apple.com/ca/album/encore-une-fois-single/6800340066",
+      "youtube": "https://www.youtube.com/watch?v=fe_LTvidi74",
+      "titres": []
+    },
+    {
+      "id": "ton-regne",
+      "type": "single",
+      "titre": "Ton règne",
+      "date": "2026-06-12",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/87/e5/d987e5f6-4ede-9409-bf09-d5ad018fdc23/cover.jpg/600x600bf-60.jpg",
+      "lien": "",
+      "spotify": "https://open.spotify.com/album/61BIAs5Rrh443Lodc2F06W",
+      "deezer": "https://www.deezer.com/album/996835231",
+      "apple_music": "https://music.apple.com/ca/album/ton-r%C3%A8gne-single/6776155402",
+      "youtube": "https://www.youtube.com/watch?v=ZpZU_xD5FDQ",
+      "titres": []
+    },
+    {
+      "id": "bon-papa",
+      "type": "single",
+      "titre": "Bon Papa",
+      "date": "2025",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/35/3a/73353ae4-5fbb-6c38-4dab-99fd35bacc62/cover.jpg/600x600bf-60.jpg",
+      "lien": "",
+      "spotify": "https://open.spotify.com/album/0EpdLWBMcdQOx8aVw7XCr5",
+      "deezer": "https://www.deezer.com/album/753850721",
+      "apple_music": "https://music.apple.com/ca/album/bon-papa-single/1813174621",
+      "youtube": "https://www.youtube.com/watch?v=-oT0cQ5Bbv8",
+      "titres": []
+    },
+    {
+      "id": "il-y-a-de-lespoir",
+      "type": "album",
+      "titre": "IL Y A DE L'ESPOIR",
+      "date": "2024",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7f/07/cf/7f07cf2e-0aae-b6d1-ce57-997b02dac348/cover.jpg/600x600bf-60.jpg",
+      "lien": "",
+      "spotify": "https://open.spotify.com/album/2PbYuydAH9w2ihEYUfGlkm",
+      "deezer": "https://www.deezer.com/album/613558872",
+      "apple_music": "https://music.apple.com/ca/album/il-y-a-de-lespoir/1756694220",
+      "youtube": "https://www.youtube.com/playlist?list=PLdLgtkgQaJKxy3dYzjgQBKKiSSrmuYfuI",
+      "titres": [
+        {
+          "titre": "Crie",
+          "avec": ""
+        },
+        {
+          "titre": "Tellement Besoin",
+          "avec": ""
+        },
+        {
+          "titre": "Puissant",
+          "avec": ""
+        },
+        {
+          "titre": "Il t'aime",
+          "avec": ""
+        },
+        {
+          "titre": "Il y a de l'espoir",
+          "avec": ""
+        },
+        {
+          "titre": "I Trust",
+          "avec": ""
+        },
+        {
+          "titre": "Calme",
+          "avec": ""
+        },
+        {
+          "titre": "Maintenant",
+          "avec": ""
+        },
+        {
+          "titre": "Dans la joie",
+          "avec": ""
+        },
+        {
+          "titre": "Ma louange ne cessera pas",
+          "avec": ""
+        }
+      ]
+    },
+    {
+      "id": "dieu-de-limpossible",
+      "type": "single",
+      "titre": "Dieu de l'impossible",
+      "date": "2023",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e5/45/57/e5455736-045a-cb13-3b23-63378cae6537/cover.jpg/600x600bf-60.jpg",
+      "lien": "",
+      "spotify": "https://open.spotify.com/album/4rgW4GVhIsvWih9YCKB25p",
+      "deezer": "https://www.deezer.com/album/412913567",
+      "apple_music": "https://music.apple.com/ca/album/dieu-de-limpossible-single/1675114183",
+      "youtube": "https://www.youtube.com/watch?v=ZeKMelZrLTs",
+      "titres": []
+    },
+    {
+      "id": "inebranlable",
+      "type": "album",
+      "titre": "INÉBRANLABLE",
+      "date": "2021",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": false,
+      "descriptif": "",
+      "couverture": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4f/6f/fa/4f6ffa28-b9b0-52c4-948a-b46ef72f19d7/cover.jpg/600x600bf-60.jpg",
+      "lien": "",
+      "spotify": "https://open.spotify.com/album/1YdXqB9LdBIPPRrztW5pCs",
+      "deezer": "https://www.deezer.com/album/215271612",
+      "apple_music": "https://music.apple.com/ca/album/inebranlable/1558864882",
+      "youtube": "https://www.youtube.com/playlist?list=PLdLgtkgQaJKwZggncDN8bmWLNzRGVDIkP",
+      "titres": [
+        {
+          "titre": "Cris de joie",
+          "avec": ""
+        },
+        {
+          "titre": "Couverts purifiés",
+          "avec": ""
+        },
+        {
+          "titre": "Comblée",
+          "avec": ""
+        },
+        {
+          "titre": "Tu reconstruis",
+          "avec": ""
+        },
+        {
+          "titre": "Je t'aime Seigneur",
+          "avec": ""
+        },
+        {
+          "titre": "Augmente en moi",
+          "avec": "Noémie Music"
+        },
+        {
+          "titre": "Inébranlable",
+          "avec": ""
+        },
+        {
+          "titre": "Je résiste",
+          "avec": ""
+        },
+        {
+          "titre": "L'éclat de ton esprit",
+          "avec": ""
+        },
+        {
+          "titre": "Honorer",
+          "avec": ""
+        },
+        {
+          "titre": "Demeurer avec toi",
+          "avec": ""
+        },
+        {
+          "titre": "Ta grâce",
+          "avec": ""
+        }
+      ]
+    }
+  ]
+}
