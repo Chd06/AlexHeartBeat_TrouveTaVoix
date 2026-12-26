@@ -1,0 +1,277 @@
+@font-face { font-family: "Young Serif"; src: url("../fonts/young-serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* ---------- Couleurs : une palette par univers ---------- */
+:root {
+  --bordeaux: #5a0f24;
+  --bordeaux-nuit: #43091a;
+  --or: #e3b15b;
+  --sauge: #b7c8b1;
+  --sauge-pale: #e3ebdf;
+  --foret: #28463a;
+}
+body, .univers-alex {
+  --fond-page: #fffbfb; --encre: #2f1219; --discret: #6d4c54; --fort: var(--bordeaux);
+  --bande: var(--bordeaux); --bande-encre: #fff4ea; --teinte: #f6e9e9; --filet: #dfc7ca;
+}
+body[data-univers="voix"], .univers-voix {
+  --fond-page: #f8faf6; --encre: #1b2e26; --discret: #46594f; --fort: var(--foret);
+  --bande: var(--sauge); --bande-encre: #1b2e26; --teinte: var(--sauge-pale); --filet: #b4c6ae;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--fond-page); color: var(--encre);
+  font: 400 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+}
+main { flex: 1; }
+h1, h2, h3, .marque, .livre-message, .offre-accroche {
+  font-family: "Young Serif", Georgia, serif; font-weight: 400; text-wrap: balance;
+}
+h1, h2, h3 { margin: 0; color: var(--fort); line-height: 1.1; overflow-wrap: break-word; }
+h1 { font-size: min(9.2vw, clamp(2.4rem, 5vw, 4rem)); letter-spacing: -.015em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.01em; }
+h3 { font-size: 1.35rem; line-height: 1.2; }
+p { margin: 0; max-width: 65ch; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+site-entete, site-pied { display: contents; }
+
+.cadre { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+.section { padding-block: 4rem; }
+.chapeau { font-size: 1.2rem; line-height: 1.5; max-width: 46ch; }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement { position: absolute; left: 1rem; top: -5rem; z-index: 30; padding: .75rem 1rem; background: #fff; color: #2f1219; }
+.evitement:focus { top: 1rem; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem 1.25rem;
+  border: 2px solid var(--fort); border-radius: 6px; background: var(--fort); color: #fff;
+  font: 600 1rem/1.2 "Instrument Sans", system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { text-decoration: underline; }
+.bouton:focus-visible { outline-color: var(--encre); border-radius: 6px; }
+.bouton-contour { background: transparent; color: var(--fort); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.badge {
+  display: inline-block; width: fit-content; padding: .2rem .75rem; border-radius: 99px;
+  background: var(--or); color: var(--bordeaux-nuit); font: 700 .9rem/1.5 "Instrument Sans", system-ui, sans-serif;
+}
+.badge-devis { background: var(--foret); color: #fff; }
+
+/* ---------- En-tête ---------- */
+.entete { position: sticky; top: 0; z-index: 20; background: #fff; color: #2f1219; border-bottom: 1px solid var(--filet); }
+.entete-barre { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; }
+.marque { display: inline-grid; font-size: 1.15rem; line-height: 1.2; text-decoration: none; }
+.marque span:first-child { color: var(--bordeaux); }
+.marque span:last-child { color: #44685a; }
+.menu-bouton {
+  display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none;
+  color: inherit; font: 600 1rem "Instrument Sans", system-ui, sans-serif; cursor: pointer;
+}
+.menu-icone { width: 1.5rem; height: .75rem; border-block: 2px solid; }
+[aria-expanded="true"] .menu-icone { height: 0; border-bottom: 0; }
+.menu { display: none; position: absolute; inset: 100% 0 auto; background: #fff; border-block: 1px solid var(--filet); }
+.menu.ouvert { display: block; }
+.menu a { display: block; padding: .9rem 1.25rem; font-weight: 500; text-decoration: none; }
+.menu li + li { border-top: 1px solid var(--filet); }
+.menu a:hover { text-decoration: underline; }
+.menu a[aria-current] { color: var(--fort); font-weight: 700; box-shadow: inset 4px 0 var(--fort); }
+
+/* ---------- Pied de page ---------- */
+.pied { background: var(--bordeaux-nuit); color: #fff4ea; }
+.pied-grille { display: grid; gap: 2rem; padding-block: 3rem; }
+.pied .marque { margin-bottom: .75rem; }
+.pied .marque span:first-child { color: var(--or); }
+.pied .marque span:last-child { color: var(--sauge); }
+.pied nav a { display: inline-block; padding-block: .35rem; }
+.pied a:not(.marque) { text-decoration-thickness: 1px; }
+.pied-reseaux { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
+
+/* ---------- Onde ---------- */
+site-onde { display: block; position: relative; height: 3.5rem; }
+site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.onde-fond { fill: var(--onde-fond, var(--fond-page)); }
+.onde-ligne { fill: none; stroke: var(--or); stroke-width: 3; }
+
+/* ---------- Accueil : les deux univers ---------- */
+.duo { display: grid; }
+.duo-face { background: var(--bande); color: var(--bande-encre); }
+.duo-texte { display: grid; align-content: center; justify-items: start; gap: 1.5rem; padding: 3.5rem 1.25rem; }
+.duo h2 { color: inherit; font-size: min(10vw, clamp(2.35rem, 4.7vw, 4.5rem)); }
+.duo .univers-voix .duo-texte { padding-top: 2rem; }
+.duo .univers-alex .bouton { background: var(--or); border-color: var(--or); color: var(--bordeaux-nuit); }
+.duo .univers-alex .bouton-contour { background: transparent; color: #fff4ea; }
+.duo .univers-alex .bouton:focus-visible { outline-color: #fff; }
+.duo-onde { background: var(--bordeaux); --onde-fond: var(--sauge); }
+.duo-onde [sens="vertical"] { display: none; }
+.duo-phrases span { display: block; }
+.onde-ligne { animation: note 1.6s ease-out both; }
+@keyframes note { from { clip-path: inset(-10% 100% -10% -10%); } to { clip-path: inset(-10%); } }
+
+.creations { display: grid; gap: 3.5rem; margin-top: 2rem; }
+.creation { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+.creation-visuel { display: flex; align-items: flex-end; gap: 1rem; width: 100%; }
+.creation-visuel > * { flex: 1; min-width: 0; }
+.bande { background: var(--teinte); color: var(--encre); }
+
+.apercu-offres { margin: 2rem 0; border-top: 1px solid var(--foret); }
+.apercu-offres li { border-bottom: 1px solid var(--foret); }
+.apercu-offres a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1rem; text-decoration: none; }
+.apercu-offres a:hover .apercu-nom { text-decoration: underline; text-decoration-thickness: 2px; }
+.apercu-nom { font: 400 1.35rem/1.25 "Young Serif", Georgia, serif; color: var(--foret); }
+.apercu-prix strong { font-size: 1.35rem; }
+.offres-accueil { background: var(--sauge); }
+
+.appel { background: var(--bordeaux); color: #fff4ea; }
+.appel .cadre { display: grid; gap: 1.5rem; justify-items: start; }
+.appel h2 { color: inherit; font-size: clamp(2rem, 4.5vw, 3.5rem); max-width: 18ch; }
+.appel .bouton { background: var(--or); border-color: var(--or); color: var(--bordeaux-nuit); }
+.appel .bouton:focus-visible { outline-color: #fff; }
+
+/* ---------- Bandeau des pages ---------- */
+.bandeau { background: var(--bande); color: var(--bande-encre); }
+.bandeau .cadre { display: grid; gap: 1.25rem; padding-block: 3.5rem 1.5rem; }
+.bandeau h1 { color: inherit; }
+
+/* ---------- Musique ---------- */
+.pochette {
+  position: relative; display: grid; aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: 3px; container-type: inline-size;
+  background: radial-gradient(circle at 100% 100%, transparent 0 34%, rgb(227 177 91 / .55) 34.2% 34.8%, transparent 35% 48%, rgb(227 177 91 / .4) 48.2% 48.8%, transparent 49% 62%, rgb(227 177 91 / .25) 62.2% 62.8%, transparent 63%), var(--bordeaux);
+  color: #fff4ea; outline: 1px solid rgb(227 177 91 / .3); outline-offset: -1px;
+}
+.pochette-titre { padding: 9cqi; font: 400 var(--corps, 12cqi)/1.08 "Young Serif", Georgia, serif; text-wrap: balance; }
+.pochette img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pochette .badge { position: absolute; left: 9cqi; bottom: 9cqi; }
+.grille { display: grid; gap: 3rem 2rem; margin-top: 2rem; }
+.sortie { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; }
+.sortie-lien { display: grid; gap: 1rem; width: 100%; text-decoration: none; }
+.sortie-lien:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+.sortie .actions { margin-top: .4rem; }
+.sortie-etat { color: var(--discret); }
+.lecteur { width: 100%; max-width: 660px; height: 450px; margin-top: .75rem; border: 0; border-radius: 10px; background: var(--teinte); }
+
+/* ---------- Fiches album et livre ---------- */
+.fiche-haut { background: var(--teinte); padding-block: 1.5rem 3.5rem; }
+.retour a { display: inline-block; padding-block: .6rem; font-weight: 600; }
+.fiche { display: grid; gap: 2rem; margin-top: 1rem; }
+.fiche-texte { display: grid; gap: 1.25rem; align-content: center; justify-items: start; min-width: 0; }
+.fiche .sortie-etat { font-size: 1.15rem; }
+.fiche-livre .livre-couverture { max-width: 15rem; }
+.ecoute, .fiche-details { display: grid; gap: 3rem; }
+.ecoute section, .fiche-details section { min-width: 0; }
+.titres { counter-reset: titre; margin-top: 1.25rem; }
+.titres li { counter-increment: titre; display: grid; grid-template-columns: 2.5rem 1fr; padding-block: .75rem; border-bottom: 1px solid var(--filet); font-size: 1.125rem; }
+.titres li::before { content: counter(titre); color: var(--discret); font-variant-numeric: tabular-nums; }
+.titres small { color: var(--discret); font-size: 1rem; }
+
+/* ---------- Livres ---------- */
+.livre-couverture {
+  position: relative; aspect-ratio: 2 / 3; width: 100%; overflow: hidden; container-type: inline-size; border-radius: 2px 5px 5px 2px;
+  background: linear-gradient(90deg, rgb(0 0 0 / .2), transparent 3%, rgb(255 255 255 / .16) 5%, transparent 7%), var(--fond);
+  color: var(--encre); box-shadow: 0 .6rem 1.4rem -.6rem rgb(67 9 26 / .55);
+}
+.livre-couverture svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--accent-livre); stroke-width: 1.2; }
+.livre-couverture .plein { fill: var(--accent-livre); }
+.livre-couverture-titre { position: relative; display: block; padding: 12cqi 10cqi 0 13cqi; font: 400 14cqi/1.1 "Young Serif", Georgia, serif; }
+.livre-couverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.livres { display: grid; gap: 4rem; }
+.livre { display: grid; gap: 1.75rem; }
+.livre-visuel { max-width: 13rem; text-decoration: none; }
+.livre-texte { display: grid; gap: 1.1rem; align-content: center; justify-items: start; }
+.livre-texte h2 a { text-decoration: none; }
+.livre-texte h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.themes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.themes li { padding: .2rem .75rem; border: 1px solid var(--filet); border-radius: 99px; font-size: .95rem; }
+.livre-message { padding-left: 1rem; border-left: 3px solid var(--or); color: var(--fort); font-size: 1.3rem; line-height: 1.35; }
+.fiche-details h2 { margin-bottom: 1.25rem; font-size: 1.75rem; }
+
+/* ---------- Offres ---------- */
+.offre { display: grid; gap: 1.5rem; padding-block: 2.75rem; border-bottom: 1px solid var(--filet); }
+.offre:first-child { padding-top: 1rem; }
+.offre:last-child { border-bottom: 0; }
+.offre h2 { font-size: clamp(1.75rem, 2.4vw, 2rem); }
+.offre-accroche { margin-top: .75rem; font-size: 1.15rem; line-height: 1.35; color: var(--discret); }
+.offre-corps { display: grid; gap: 1rem; align-content: start; }
+.points li { position: relative; padding: .2rem 0 .2rem 1.5rem; }
+.points li::before { content: ""; position: absolute; left: 0; top: .95em; width: .85rem; height: 3px; border-radius: 3px; background: #7d9a80; }
+.precision { padding: .75rem 1rem; background: var(--teinte); border-radius: 4px; }
+/* Sur mobile, le tarif suit le titre et le bouton ferme la fiche. */
+.offre-tarif { display: contents; }
+.offre-tarif p { order: 1; }
+.offre-corps { order: 2; }
+.offre-tarif .bouton { order: 3; justify-self: start; }
+.offre-tarif p { display: grid; gap: .3rem; }
+.prix { color: var(--fort); font-size: 3.25rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.offre-tarif .badge { font-size: 1.15rem; padding: .35rem 1.1rem; }
+.fidelite { display: grid; gap: .9rem; padding: 1.1rem; background: var(--teinte); border-radius: 4px; }
+.fidelite-heures { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+.fidelite-heures span { padding: .45rem .1rem; border-radius: 3px; background: var(--foret); color: #fff; text-align: center; font-weight: 600; font-size: .95rem; }
+.fidelite-heures .offerte { background: var(--or); color: var(--bordeaux-nuit); }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; gap: 3rem; }
+.formulaire { display: grid; gap: 1.4rem; }
+.champ { display: grid; gap: .4rem; min-width: 0; }
+.champ label { font-weight: 600; }
+.champ input, .champ select, .champ textarea {
+  width: 100%; min-height: 3rem; padding: .7rem .85rem; border: 1px solid var(--discret); border-radius: 6px;
+  background: #fff; color: var(--encre); font: inherit;
+}
+.champ textarea { min-height: 11rem; resize: vertical; }
+.champ :focus-visible { outline: 3px solid var(--fort); outline-offset: 1px; border-radius: 6px; }
+.formulaire .bouton { justify-self: start; }
+#etat-envoi:not(:empty) { padding: 1rem; background: var(--teinte); border-radius: 4px; }
+.contact aside { display: grid; gap: .75rem; align-content: start; }
+.contact aside h2 { font-size: 1.6rem; }
+.contact aside a { font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- Écrans plus larges ---------- */
+@media (min-width: 40rem) {
+  .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .livre { grid-template-columns: 13rem minmax(0, 1fr); gap: 3rem; }
+  .fiche { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; }
+  .fiche-livre { grid-template-columns: 15rem minmax(0, 1fr); }
+  .pied-grille { grid-template-columns: 1.2fr 1fr 1fr; }
+}
+@media (min-width: 60rem) {
+  .cadre { padding-inline: 2.5rem; }
+  .section { padding-block: 6rem; }
+  .menu-bouton { display: none; }
+  .menu { display: block; position: static; border: 0; }
+  .menu ul { display: flex; gap: 2rem; }
+  .menu li + li { border: 0; }
+  .menu a { padding: .5rem 0; }
+  .menu a[aria-current] { box-shadow: inset 0 -3px var(--fort); }
+
+  .duo { grid-template-columns: 1fr 7rem 1fr; min-height: min(40rem, calc(100vh - 4.5rem)); }
+  .duo-texte, .duo .univers-voix .duo-texte { height: 100%; padding: 4rem 1rem 4rem 2.5rem; }
+  .duo .univers-alex .duo-texte { padding-left: max(2.5rem, calc((100vw - 76rem) / 2 + 2.5rem)); }
+  .duo-onde > site-onde { display: none; }
+  .duo-onde > [sens="vertical"] { display: block; height: 100%; }
+  [sens="vertical"] .onde-ligne { animation-name: note-verticale; }
+
+  .grille-trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .creations { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .creation { grid-template-rows: 1fr auto auto auto; }
+  .creation-visuel { align-self: end; }
+  .offres-accueil .cadre { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: auto 1fr; gap: 1.5rem 5rem; align-items: start; }
+  .apercu-offres { margin: 0; grid-column: 2; grid-row: 1 / span 2; }
+  .offre-tarif { display: grid; gap: 1.1rem; align-content: start; justify-items: start; order: 3; }
+  .offre { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 15rem; gap: 3.5rem; }
+  .ecoute { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .ecoute-seule { grid-template-columns: 1fr; }
+  .fiche-details { grid-template-columns: 3fr 2fr; }
+  .contact { grid-template-columns: 3fr 2fr; gap: 6rem; }
+}
+@keyframes note-verticale { from { clip-path: inset(-10% -10% 100% -10%); } to { clip-path: inset(-10%); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .onde-ligne { animation: none; }
+}
