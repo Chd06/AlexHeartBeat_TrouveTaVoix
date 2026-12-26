@@ -1,0 +1,29 @@
+{
+  "prestations": [
+    {
+      "id": "concerts",
+      "nom": "Concerts",
+      "texte": "Alex'Heartbeat sur scène, dans un format à définir ensemble."
+    },
+    {
+      "id": "evenements-prives",
+      "nom": "Événements privés",
+      "texte": "Une présence artistique pensée pour votre moment et vos invités."
+    },
+    {
+      "id": "evenements-professionnels",
+      "nom": "Événements professionnels ou institutionnels",
+      "texte": "Une intervention adaptée à votre cadre, à votre public et à votre message."
+    },
+    {
+      "id": "collaborations",
+      "nom": "Collaborations",
+      "texte": "Musique, écriture, scène, image ou autre discipline artistique : parlons de ce que nous pouvons créer à plusieurs."
+    },
+    {
+      "id": "projets-sur-mesure",
+      "nom": "Projets sur mesure",
+      "texte": "Une idée qui sort des formats habituels ? Décrivez-la, nous étudierons ensemble sa faisabilité."
+    }
+  ]
+}

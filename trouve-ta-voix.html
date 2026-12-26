@@ -5,52 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Trouve Ta Voix | Offres et tarifs</title>
-  <meta name="description" content="Coaching vocal, studio, ateliers, accompagnement artistique, direction de chorale et événements : offres et tarifs Trouve Ta Voix.">
+  <meta name="description" content="Coaching vocal individuel et collectif, écriture de chansons, studio, ateliers et préparation de projets : offres et tarifs Trouve Ta Voix.">
   <meta property="og:title" content="Trouve Ta Voix | Offres et tarifs">
-  <meta property="og:description" content="Coaching vocal, studio, ateliers, accompagnement artistique, direction de chorale et événements : offres et tarifs Trouve Ta Voix.">
+  <meta property="og:description" content="Coaching vocal individuel et collectif, écriture de chansons, studio, ateliers et préparation de projets : offres et tarifs Trouve Ta Voix.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#5a0f24">
+  <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="data/config.js"></script>
-  <script src="js/layout.js"></script>
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=2.0.0">
+  <script src="js/layout.js?v=2.0.0" defer></script>
+  <script src="js/pages.js?v=2.0.0" defer></script>
 </head>
-<body data-page="offres" data-univers="voix">
+<body data-page="offres" data-objet="trouve-ta-voix">
   <site-entete></site-entete>
   <noscript><p class="cadre section">Ce site a besoin de JavaScript pour afficher ses contenus. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
 
   <main id="contenu" tabindex="-1">
-    <div class="bandeau">
-      <div class="cadre">
-        <h1>Trouve Ta Voix</h1>
-        <p class="chapeau">Révèle ton potentiel vocal. Développe ton identité artistique. Donne vie à tes projets.</p>
-      </div>
-      <site-onde></site-onde>
+    <div class="cadre ttv-tete">
+      <h1><img class="logo-ttv" src="images/logo-trouve-ta-voix.jpg" alt="Trouve Ta Voix" width="1402" height="935"></h1>
+      <p class="chapeau">Développe ton identité artistique. Donne vie à tes projets.</p>
     </div>
+    <section class="cadre section">
+      <h2>Que veux-tu travailler ?</h2>
+      <ul class="besoins" id="besoins"></ul>
+    </section>
     <section class="cadre section">
       <h2>Progresser avec sa voix</h2>
       <ul class="offres" id="offres-voix"></ul>
     </section>
-    <section class="bande">
-      <div class="cadre section">
-        <h2>Vos projets, sur devis</h2>
-        <ul class="offres" id="offres-projets"></ul>
-      </div>
-    </section>
-
-    <section class="appel">
-      <div class="cadre section">
-        <h2>Vous avez un projet ? On en parle ensemble.</h2>
-        <a class="bouton" href="contact.html">Nous contacter</a>
-      </div>
+    <section class="cadre section fin-page">
+      <h2>Vos projets, sur devis</h2>
+      <ul class="offres" id="offres-projets"></ul>
     </section>
   </main>
 
   <site-pied></site-pied>
-  <script src="data/musique.js"></script>
-  <script src="data/livres.js"></script>
-  <script src="data/offres.js"></script>
-  <script src="js/pages.js"></script>
 </body>
 </html>

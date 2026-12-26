@@ -1,0 +1,102 @@
+{
+  "creations": [
+    {
+      "id": "le-souffle-avant-le-chant",
+      "type": "livre",
+      "titre": "Le souffle avant le chant",
+      "date": "",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": true,
+      "descriptif": "Un court récit d'exemple : une choriste perd confiance à la veille d'un concert et réapprend à chanter en commençant par écouter sa respiration.",
+      "couverture": "",
+      "motif": "souffle",
+      "lien": "",
+      "themes": [
+        "Confiance",
+        "Respiration",
+        "Persévérance"
+      ],
+      "message": "On ne force pas une voix. On lui fait de la place.",
+      "texte": ""
+    },
+    {
+      "id": "matin-de-louange",
+      "type": "livre",
+      "titre": "Matin de louange",
+      "date": "",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": true,
+      "descriptif": "Un recueil d'exemple : de brèves méditations à lire au lever, chacune suivie d'une question à emporter dans la journée.",
+      "couverture": "",
+      "motif": "soleil",
+      "lien": "",
+      "themes": [
+        "Foi",
+        "Gratitude",
+        "Quotidien"
+      ],
+      "message": "La reconnaissance commence souvent par une seule phrase.",
+      "texte": ""
+    },
+    {
+      "id": "les-lignes-de-ma-chanson",
+      "type": "livre",
+      "titre": "Les lignes de ma chanson",
+      "date": "",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": true,
+      "descriptif": "Un carnet d'exemple : des pages guidées pour passer d'une émotion à un premier couplet, puis à une chanson entière.",
+      "couverture": "",
+      "motif": "portee",
+      "lien": "",
+      "themes": [
+        "Écriture",
+        "Création",
+        "Expression"
+      ],
+      "message": "Ce que tu n'arrives pas à dire peut parfois se chanter.",
+      "texte": ""
+    },
+    {
+      "id": "une-pause-avant-le-jour",
+      "type": "meditation",
+      "titre": "Une pause avant le jour",
+      "date": "",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": true,
+      "descriptif": "Une courte méditation d'exemple, à lire avant de commencer la journée.",
+      "couverture": "",
+      "motif": "soleil",
+      "lien": "",
+      "themes": [
+        "Silence",
+        "Matin"
+      ],
+      "message": "Avant de parler, écouter.",
+      "texte": "Avant le premier message, avant la première tâche, accorde-toi une minute.\n\nRespire lentement. Laisse venir ce qui t'habite ce matin : une joie, une inquiétude, un prénom.\n\nChoisis un mot à garder avec toi jusqu'à ce soir."
+    },
+    {
+      "id": "deposer-ce-qui-pese",
+      "type": "meditation",
+      "titre": "Déposer ce qui pèse",
+      "date": "",
+      "sortie_apres": "",
+      "a_venir": false,
+      "exemple": true,
+      "descriptif": "Une courte méditation d'exemple, à lire en fin de journée.",
+      "couverture": "",
+      "motif": "souffle",
+      "lien": "",
+      "themes": [
+        "Repos",
+        "Confiance"
+      ],
+      "message": "Tout n'a pas besoin d'être résolu ce soir.",
+      "texte": "La journée est passée. Certaines choses sont faites, d'autres attendront.\n\nNomme en silence ce qui a été lourd. Puis nomme une chose, même petite, pour laquelle tu peux dire merci.\n\nExpire, et laisse la nuit prendre le relais."
+    }
+  ]
+}

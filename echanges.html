@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Échanges | Alex’Heartbeat</title>
+  <meta name="description" content="Écrivez à Alex’Heartbeat : devis, offre Trouve Ta Voix, prestation artistique ou accompagnement.">
+  <meta property="og:title" content="Échanges | Alex’Heartbeat">
+  <meta property="og:description" content="Écrivez à Alex’Heartbeat : devis, offre Trouve Ta Voix, prestation artistique ou accompagnement.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0B0B0D">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=2.0.0">
+  <script src="js/layout.js?v=2.0.0" defer></script>
+  <script src="js/pages.js?v=2.0.0" defer></script>
+</head>
+<body data-page="echanges">
+  <site-entete></site-entete>
+  <noscript><p class="cadre section">Ce site a besoin de JavaScript pour afficher ses contenus. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
+
+  <main id="contenu" tabindex="-1">
+    <div class="cadre titre-page">
+      <h1>Échanges</h1>
+      <p class="chapeau">Chaque projet est unique. Nous sommes à votre écoute pour étudier vos besoins et imaginer ensemble un accompagnement adapté.</p>
+    </div>
+    <div class="cadre fin-page contact">
+      <form class="formulaire" id="formulaire">
+        <p class="aide">Tous les champs sont nécessaires, sauf le téléphone.</p>
+        <div class="champ"><label for="nom">Nom</label>
+          <input id="nom" name="nom" autocomplete="family-name" required></div>
+        <div class="champ"><label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" autocomplete="given-name" required></div>
+        <div class="champ"><label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="champ"><label for="telephone">Téléphone (facultatif)</label>
+          <input id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
+        <div class="champ champ-large"><label for="objet">Objet</label>
+          <select id="objet" name="objet" required><option value="">Choisissez un objet</option></select></div>
+        <div class="champ champ-large"><label for="message">Message</label>
+          <textarea id="message" name="message" rows="8" required></textarea></div>
+        <p class="piege" aria-hidden="true"><label>Ne pas cocher <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+        <div class="champ-large"><button class="bouton" type="submit" id="envoyer" disabled>Envoyer le message</button>
+          <div id="etat-envoi" class="etat-envoi" role="status" tabindex="-1"></div></div>
+      </form>
+      <aside class="joindre">
+        <h2>En direct</h2>
+        <ul class="coordonnees" data-coordonnees></ul>
+        <h2>Sur les réseaux</h2>
+        <ul class="reseaux" data-reseaux></ul>
+      </aside>
+    </div>
+  </main>
+
+  <site-pied></site-pied>
+</body>
+</html>

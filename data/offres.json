@@ -1,0 +1,174 @@
+{
+  "besoins": [
+    {
+      "titre": "Coaching individuel",
+      "detail": "Des séances de coaching vocal, à ton rythme",
+      "offre": "entrainement"
+    },
+    {
+      "titre": "Coaching collectif",
+      "detail": "Des ateliers pour progresser ensemble",
+      "offre": "ateliers"
+    },
+    {
+      "titre": "Écriture de chansons",
+      "detail": "Une aide à l'écriture, pour trouver tes mots",
+      "offre": "accompagnement"
+    },
+    {
+      "titre": "Préparation de projets",
+      "detail": "De l'idée à l'enregistrement",
+      "offre": "accompagnement"
+    }
+  ],
+  "offres": [
+    {
+      "id": "decouverte",
+      "groupe": "voix",
+      "nom": "Découverte",
+      "prix": "25 €",
+      "unite": "",
+      "accroche": "Et si tu découvrais ton potentiel vocal ?",
+      "texte": "À partir d'un enregistrement audio ou vidéo de 5 minutes maximum. Sous 48 heures, tu reçois :",
+      "points": [
+        "Points forts vocaux",
+        "Axes prioritaires d'amélioration",
+        "Conseils personnalisés",
+        "Fiche de retour artistique"
+      ],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": ""
+    },
+    {
+      "id": "entrainement",
+      "groupe": "voix",
+      "nom": "Entraînement",
+      "prix": "40 €",
+      "unite": "par heure",
+      "accroche": "Développe ta technique et gagne en assurance.",
+      "texte": "Séances de coaching vocal, à son rythme.",
+      "points": [],
+      "fidelite_payees": 3,
+      "fidelite_offertes": 1,
+      "fidelite_titre": "Offre fidélité : 4 heures réservées, 1 heure offerte",
+      "fidelite_texte": "3 heures payées, 1 offerte, à utiliser sur 4 semaines consécutives.",
+      "precision": ""
+    },
+    {
+      "id": "studio",
+      "groupe": "voix",
+      "nom": "Studio",
+      "prix": "150 €",
+      "unite": "les 2 heures, 4 personnes maximum",
+      "accroche": "Donne vie à ton projet en studio.",
+      "texte": "",
+      "points": [
+        "Direction des prises vocales",
+        "Correction de l'interprétation",
+        "Travail des harmonies",
+        "Accompagnement pour le meilleur rendu vocal"
+      ],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": "Uniquement pendant l'enregistrement : la préparation en amont n'est pas comprise."
+    },
+    {
+      "id": "ateliers",
+      "groupe": "voix",
+      "nom": "Ateliers collectifs",
+      "prix": "15 €",
+      "unite": "par heure et par personne, 20 personnes maximum",
+      "accroche": "Apprendre, pratiquer et progresser ensemble.",
+      "texte": "",
+      "points": [
+        "Voix",
+        "Technique vocale",
+        "Nouvelles pratiques"
+      ],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": ""
+    },
+    {
+      "id": "accompagnement",
+      "groupe": "projets",
+      "nom": "Accompagnement artistique",
+      "prix": "",
+      "unite": "Individuel ou collectif",
+      "accroche": "De l'idée à la concrétisation de ton projet musical.",
+      "texte": "",
+      "points": [
+        "Aide à l'écriture",
+        "Conception et structuration du projet",
+        "Préparation artistique et vocale avant l'enregistrement",
+        "Développement artistique"
+      ],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": ""
+    },
+    {
+      "id": "chorale",
+      "groupe": "projets",
+      "nom": "Direction de chorale ou autre groupe musical",
+      "prix": "",
+      "unite": "",
+      "accroche": "Fédérer les voix autour d'une même dynamique musicale.",
+      "texte": "",
+      "points": [
+        "Direction artistique et musicale",
+        "Répétitions",
+        "Préparation des prestations"
+      ],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": ""
+    },
+    {
+      "id": "evenements",
+      "groupe": "projets",
+      "nom": "Événements",
+      "prix": "",
+      "unite": "",
+      "accroche": "La musique au service de vos événements.",
+      "texte": "",
+      "points": [
+        "Concerts",
+        "Événements culturels",
+        "Prestations privées ou publiques",
+        "Autres sur demande"
+      ],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": ""
+    },
+    {
+      "id": "offre-personnalisee",
+      "groupe": "projets",
+      "nom": "Offre personnalisée",
+      "prix": "",
+      "unite": "",
+      "accroche": "Ton projet ne ressemble à aucun autre ?",
+      "texte": "Décris ton besoin : nous étudions ensemble un accompagnement adapté, puis tu reçois un devis.",
+      "points": [],
+      "fidelite_payees": 0,
+      "fidelite_offertes": 0,
+      "fidelite_titre": "",
+      "fidelite_texte": "",
+      "precision": ""
+    }
+  ]
+}
