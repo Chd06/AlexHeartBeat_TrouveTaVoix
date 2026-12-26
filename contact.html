@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Alex'HeartBeat et Trouve Ta Voix</title>
+  <meta name="description" content="Parlez-nous de votre projet musical, d'une offre Trouve Ta Voix ou d'une commande de livre.">
+  <meta property="og:title" content="Contact | Alex'HeartBeat et Trouve Ta Voix">
+  <meta property="og:description" content="Parlez-nous de votre projet musical, d'une offre Trouve Ta Voix ou d'une commande de livre.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#5a0f24">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/config.js"></script>
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="contact" data-univers="alex">
+  <site-entete></site-entete>
+  <noscript><p class="cadre section">Ce site a besoin de JavaScript pour afficher ses contenus. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
+
+  <main id="contenu" tabindex="-1">
+    <div class="bandeau">
+      <div class="cadre">
+        <h1>Contact</h1>
+        <p class="chapeau">Chaque projet est unique. Nous sommes à votre écoute pour étudier vos besoins et imaginer ensemble un accompagnement adapté.</p>
+      </div>
+      <site-onde></site-onde>
+    </div>
+    <section class="cadre suivre univers-alex" id="suivre">
+      <div class="suivre-bloc">
+        <h2>Suivez Alex'HeartBeat</h2>
+        <ul class="reseaux" id="reseaux"></ul>
+      </div>
+    </section>
+    <div class="cadre section contact">
+      <form class="formulaire" id="formulaire">
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" autocomplete="name" required>
+        </div>
+        <div class="champ">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="champ">
+          <label for="offre">Offre</label>
+          <select id="offre" name="offre" required><option value="">Choisissez une offre</option></select>
+        </div>
+        <div class="champ">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button class="bouton" type="submit">Préparer l’e-mail</button>
+        <p id="etat-envoi" role="status"></p>
+      </form>
+      <aside>
+        <h2>Par e-mail</h2>
+        <p id="aide-email" hidden>Le formulaire ouvre votre messagerie avec un message prérempli. Vous pouvez aussi écrire directement :</p>
+        <p id="adresse"></p>
+      </aside>
+    </div>
+  </main>
+
+  <site-pied></site-pied>
+  <script src="data/musique.js"></script>
+  <script src="data/livres.js"></script>
+  <script src="data/offres.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

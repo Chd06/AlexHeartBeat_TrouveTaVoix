@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livres | Alex'HeartBeat</title>
+  <meta name="description" content="Les livres d'Alex'HeartBeat.">
+  <meta property="og:title" content="Livres | Alex'HeartBeat">
+  <meta property="og:description" content="Les livres d'Alex'HeartBeat.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#5a0f24">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/config.js"></script>
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="livres" data-univers="alex">
+  <site-entete></site-entete>
+  <noscript><p class="cadre section">Ce site a besoin de JavaScript pour afficher ses contenus. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
+
+  <main id="contenu" tabindex="-1">
+    <div class="bandeau">
+      <div class="cadre">
+        <h1>Livres</h1>
+        <p class="chapeau">Découvrez les livres d’Alex'HeartBeat.</p>
+      </div>
+      <site-onde></site-onde>
+    </div>
+    <div class="cadre section">
+      <ul class="livres" id="liste-livres"></ul>
+    </div>
+  </main>
+
+  <site-pied></site-pied>
+  <script src="data/musique.js"></script>
+  <script src="data/livres.js"></script>
+  <script src="data/offres.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

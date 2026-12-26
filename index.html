@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex'HeartBeat et Trouve Ta Voix</title>
+  <meta name="description" content="Deux univers : les créations d'Alex'HeartBeat, musique et livres, et l'accompagnement vocal et artistique Trouve Ta Voix.">
+  <meta property="og:title" content="Alex'HeartBeat et Trouve Ta Voix">
+  <meta property="og:description" content="Deux univers : les créations d'Alex'HeartBeat, musique et livres, et l'accompagnement vocal et artistique Trouve Ta Voix.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#5a0f24">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/config.js"></script>
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="accueil" data-univers="alex">
+  <site-entete></site-entete>
+  <noscript><p class="cadre section">Ce site a besoin de JavaScript pour afficher ses contenus. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
+
+  <main id="contenu" tabindex="-1">
+    <h1 class="visuellement-cache">Alex'HeartBeat et Trouve Ta Voix</h1>
+    <div class="duo">
+      <section class="duo-face univers-alex">
+        <div class="duo-texte">
+          <h2>Alex'HeartBeat</h2>
+          <p class="chapeau">Un univers de créations, d’expression artistique et de partage.</p>
+          <div class="actions">
+            <a class="bouton" href="musique.html">Écouter la musique</a>
+            <a class="bouton bouton-contour" href="livres.html">Découvrir les livres</a>
+          </div>
+        </div>
+      </section>
+      <div class="duo-onde">
+        <site-onde></site-onde>
+        <site-onde sens="vertical"></site-onde>
+      </div>
+      <section class="duo-face univers-voix">
+        <div class="duo-texte">
+          <h2>Trouve Ta Voix</h2>
+          <p class="chapeau duo-phrases"><span>Révèle ton potentiel vocal. </span><span>Développe ton identité artistique. </span><span>Donne vie à tes projets.</span></p>
+          <div class="actions"><a class="bouton" href="trouve-ta-voix.html">Voir les offres</a></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cadre section">
+      <h2>Nos créations</h2>
+      <div class="creations">
+        <article class="creation">
+          <div class="creation-visuel" id="apercu-musique"></div>
+          <h3>Musique</h3>
+          <p>Albums et singles gospel, chrétiens et contemporains.</p>
+          <a class="bouton" href="musique.html">Voir la musique</a>
+        </article>
+        <article class="creation">
+          <div class="creation-visuel" id="apercu-livres"></div>
+          <h3>Livres</h3>
+          <p>Découvrez les livres d’Alex'HeartBeat.</p>
+          <a class="bouton" href="livres.html">Voir les livres</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="bande">
+      <div class="cadre section">
+        <h2>Actualités musicales</h2>
+        <ul class="grille grille-trois" id="actualites"></ul>
+      </div>
+    </section>
+
+    <section class="offres-accueil univers-voix">
+      <div class="cadre section">
+        <h2>Les offres Trouve Ta Voix</h2>
+        <ul class="apercu-offres" id="apercu-offres"></ul>
+        <p><a class="bouton" href="trouve-ta-voix.html">Comparer les offres</a></p>
+      </div>
+    </section>
+
+    <section class="appel">
+      <div class="cadre section">
+        <h2>Vous avez un projet ? On en parle ensemble.</h2>
+        <a class="bouton" href="contact.html">Nous contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <site-pied></site-pied>
+  <script src="data/musique.js"></script>
+  <script src="data/livres.js"></script>
+  <script src="data/offres.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
