@@ -29,8 +29,7 @@ function liensMenu() {
   ).join("");
 }
 
-const EMAIL_PROVISOIRE = CONFIG.email === "contact@example.com";
-const lienEmail = () => (EMAIL_PROVISOIRE ? "Adresse à venir" : `<a href="mailto:${attr(CONFIG.email)}">${attr(CONFIG.email)}</a>`);
+const lienEmail = () => `<a href="mailto:${attr(CONFIG.email)}">${attr(CONFIG.email)}</a>`;
 
 const ICONES = {
   Instagram: `<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>`,

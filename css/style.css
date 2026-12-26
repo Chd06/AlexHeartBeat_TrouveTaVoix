@@ -102,12 +102,33 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 .onde-fond { fill: var(--onde-fond, var(--fond-page)); }
 .onde-ligne { fill: none; stroke: var(--or); stroke-width: 3; }
 
+/* ---------- Accueil : ouverture ---------- */
+.ouverture { overflow: hidden; }
+.ouverture .cadre { display: grid; justify-items: center; padding-block: 2rem 3.25rem; text-align: center; }
+.barres { display: flex; align-items: center; justify-content: center; gap: 5px; height: 3.5rem; margin-bottom: 1.25rem; }
+.barres i { width: 5px; height: var(--h); border-radius: 5px; background: var(--c); animation: barre var(--d) ease-in-out var(--r) infinite alternate; }
+@keyframes barre { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+.ouverture h1 span { display: inline-block; }
+.ouverture .chapeau { max-width: none; margin-top: 1rem; text-wrap: balance; }
+
+/* Cinq pochettes : 32 % de large, décalées de 16 %, soit 96 % de la largeur disponible. */
+.eventail { display: flex; justify-content: center; width: 100%; max-width: 38rem; margin-top: 2.25rem; }
+.eventail li { flex: none; width: 32%; transform: translateY(var(--y)) rotate(var(--angle)); z-index: var(--plan); }
+.eventail li + li { margin-left: -16%; }
+.eventail li:nth-child(1) { --angle: -12deg; --y: 14%; --plan: 1; }
+.eventail li:nth-child(2) { --angle: -6deg; --y: 4%; --plan: 2; }
+.eventail li:nth-child(3) { --angle: 0deg; --y: 0%; --plan: 3; }
+.eventail li:nth-child(4) { --angle: 6deg; --y: 4%; --plan: 2; }
+.eventail li:nth-child(5) { --angle: 12deg; --y: 14%; --plan: 1; }
+.eventail li:hover, .eventail li:focus-within { z-index: 4; }
+.eventail a { display: block; text-decoration: none; border-radius: 3px; box-shadow: 0 .3rem 1rem -.2rem rgb(67 9 26 / .5); }
+
 /* ---------- Accueil : les deux univers ---------- */
 .duo { display: grid; }
 .duo-face { background: var(--bande); color: var(--bande-encre); }
-.duo-texte { display: grid; align-content: center; justify-items: start; gap: 1.5rem; padding: 3.5rem 1.25rem; }
-.duo h2 { color: inherit; font-size: min(10vw, clamp(2.35rem, 4.7vw, 4.5rem)); }
-.duo .univers-voix .duo-texte { padding-top: 2rem; }
+.duo-texte { display: grid; align-content: center; justify-items: start; gap: 1.1rem; padding: 2.25rem 1.25rem; }
+.duo h2 { color: inherit; font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.duo .univers-voix .duo-texte { padding-top: 1.25rem; }
 .duo .univers-alex .bouton { background: var(--or); border-color: var(--or); color: var(--bordeaux-nuit); }
 .duo .univers-alex .bouton-contour { background: transparent; color: #fff4ea; }
 .duo .univers-alex .bouton:focus-visible { outline-color: #fff; }
@@ -232,9 +253,12 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 
 /* ---------- Offres ---------- */
 .offre { display: grid; gap: 1.5rem; padding-block: 2.75rem; border-bottom: 1px solid var(--filet); }
-.offre:first-child { padding-top: 1rem; }
+.offres { margin-top: 1.5rem; }
+.offre:first-child { padding-top: 1.5rem; }
 .offre:last-child { border-bottom: 0; }
-.offre h2 { font-size: clamp(1.75rem, 2.4vw, 2rem); }
+.offre h3 { font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.15; }
+.bande .precision, .bande .fidelite { background: #fff; }
+.bande .offre { border-color: var(--sauge); }
 .offre-accroche { margin-top: .75rem; font-size: 1.15rem; line-height: 1.35; color: var(--discret); }
 .offre-corps { display: grid; gap: 1rem; align-content: start; }
 .points li { position: relative; padding: .2rem 0 .2rem 1.5rem; }
@@ -303,8 +327,9 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
   .menu a { padding: .5rem 0; }
   .menu a[aria-current] { box-shadow: inset 0 -3px var(--fort); }
 
-  .duo { grid-template-columns: 1fr 7rem 1fr; min-height: min(40rem, calc(100vh - 4.5rem)); }
-  .duo-texte, .duo .univers-voix .duo-texte { height: 100%; padding: 4rem 1rem 4rem 2.5rem; }
+  .ouverture .cadre { padding-bottom: 5.5rem; }
+  .duo { grid-template-columns: 1fr 4.5rem 1fr; min-height: 22rem; }
+  .duo-texte, .duo .univers-voix .duo-texte { height: 100%; padding: 2.5rem 1rem 2.5rem 2.5rem; }
   .duo .univers-alex .duo-texte { padding-left: max(2.5rem, calc((100vw - 76rem) / 2 + 2.5rem)); }
   .duo-onde > site-onde { display: none; }
   .duo-onde > [sens="vertical"] { display: block; height: 100%; }
@@ -326,5 +351,5 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 @keyframes note-verticale { from { clip-path: inset(-10% -10% 100% -10%); } to { clip-path: inset(-10%); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .onde-ligne { animation: none; }
+  .onde-ligne, .barres i { animation: none; }
 }
