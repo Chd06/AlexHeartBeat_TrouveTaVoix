@@ -29,6 +29,22 @@ function liensMenu() {
   ).join("");
 }
 
+const EMAIL_PROVISOIRE = CONFIG.email === "contact@example.com";
+const lienEmail = () => (EMAIL_PROVISOIRE ? "Adresse à venir" : `<a href="mailto:${attr(CONFIG.email)}">${attr(CONFIG.email)}</a>`);
+
+const ICONES = {
+  Instagram: `<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>`,
+  Facebook: `<path d="M14 21v-8h3l.5-3.5H14V7.6c0-1.1.5-1.8 1.9-1.8h1.7V2.9C17 2.8 16 2.7 15.2 2.7c-2.7 0-4.4 1.6-4.4 4.5v2.3H7.7V13h3.1v8"/>`,
+  YouTube: `<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5.2 3-5.2 3z" fill="currentColor"/>`,
+  TikTok: `<path d="M14 3v12.5a3.8 3.8 0 1 1-3.8-3.8M14 3c.3 2.9 2.2 4.6 5 4.8"/>`
+};
+/* Liens des réseaux renseignés dans data/config.js, sous forme d'éléments de liste. */
+function liensReseaux(classe = "") {
+  return Object.entries(CONFIG.reseaux).filter(([, url]) => url).map(([nom, url]) =>
+    `<li><a class="${classe}" href="${attr(url)}" target="_blank" rel="noopener">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nom] || ""}</svg><span>${txt(nom)}</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>`).join("");
+}
+
 const MARQUE = `<a class="marque" href="index.html" aria-label="Alex'HeartBeat et Trouve Ta Voix, accueil">
   <span>Alex'HeartBeat</span><span>Trouve Ta Voix</span></a>`;
 
@@ -63,14 +79,13 @@ customElements.define("site-entete", class extends HTMLElement {
 
 customElements.define("site-pied", class extends HTMLElement {
   connectedCallback() {
-    const reseaux = Object.entries(CONFIG.reseaux).filter(([, url]) => url)
-      .map(([nom, url]) => `<li><a href="${attr(url)}" target="_blank" rel="noopener">${txt(nom)}</a></li>`).join("");
+    const reseaux = liensReseaux();
     this.innerHTML = `
       <footer class="pied"><div class="cadre pied-grille">
         <div>${MARQUE}<p>© ${new Date().getFullYear()} Alex'HeartBeat</p></div>
         <nav aria-label="Pied de page"><ul>${liensMenu()}</ul></nav>
         <div><p>Vous avez un projet&nbsp;?</p>
-          <p><a href="mailto:${attr(CONFIG.email)}">${attr(CONFIG.email)}</a></p>
+          <p>${lienEmail()}</p>
           ${reseaux ? `<ul class="pied-reseaux">${reseaux}</ul>` : ""}</div>
       </div></footer>`;
   }

@@ -15,7 +15,7 @@ Site vitrine en HTML, CSS et JavaScript purs : ni framework, ni build.
 
 Chaque fichier de `data/` commence par un mode d'emploi. Pour ajouter une fiche, copiez un bloc `{ ... },` et modifiez-le. L'`id` doit être unique, sans espace ni accent.
 
-**Une sortie « À venir » est publiée ?** Passez `aVenir` à `false`, puis renseignez `annee`, `pochette` et `apple`.
+**Une sortie « À venir » est publiée ?** Passez `aVenir` à `false`, puis renseignez `annee`, `pochette` et les liens des plateformes.
 
 ## Publier sur GitHub Pages
 

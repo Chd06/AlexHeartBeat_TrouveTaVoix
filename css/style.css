@@ -92,7 +92,9 @@ site-entete, site-pied { display: contents; }
 .pied .marque span:last-child { color: var(--sauge); }
 .pied nav a { display: inline-block; padding-block: .35rem; }
 .pied a:not(.marque) { text-decoration-thickness: 1px; }
-.pied-reseaux { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
+.pied-reseaux { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: .75rem; font-size: .95rem; }
+.pied-reseaux a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; }
+.icone { width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 
 /* ---------- Onde ---------- */
 site-onde { display: block; position: relative; height: 3.5rem; }
@@ -139,6 +141,7 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 .bandeau { background: var(--bande); color: var(--bande-encre); }
 .bandeau .cadre { display: grid; gap: 1.25rem; padding-block: 3.5rem 1.5rem; }
 .bandeau h1 { color: inherit; }
+.bandeau .bouton-contour { border-color: var(--or); color: inherit; }
 
 /* ---------- Musique ---------- */
 .pochette {
@@ -155,7 +158,42 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 .sortie-lien:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 .sortie .actions { margin-top: .4rem; }
 .sortie-etat { color: var(--discret); }
-.lecteur { width: 100%; max-width: 660px; height: 450px; margin-top: .75rem; border: 0; border-radius: 10px; background: var(--teinte); }
+.sortie .actions { width: 100%; align-items: flex-start; }
+.ecouter { min-width: 9rem; }
+.ecouter summary { list-style: none; gap: .6rem; width: 100%; }
+.ecouter summary::-webkit-details-marker { display: none; }
+.ecouter summary::after { content: ""; width: .5rem; height: .5rem; border: solid; border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+.ecouter[open] summary::after { transform: translateY(25%) rotate(225deg); }
+.ecouter-choix { display: grid; gap: .4rem; margin-top: .4rem; }
+.ecouter-choix .bouton { background: var(--fond-page); }
+.plateformes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: 100%; max-width: 26rem; }
+.plateformes .bouton { padding-inline: .5rem; }
+
+/* Mobile : singles sur deux colonnes, boutons sur toute la largeur de la carte. */
+.grille-singles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; grid-auto-flow: row dense; }
+.grille-singles .sortie > .actions { flex-direction: column; align-items: stretch; gap: .5rem; }
+.grille-singles .sortie .bouton { width: 100%; padding: .5rem; }
+.grille-singles .ecouter { min-width: 0; }
+.grille-singles h3 { font-size: 1.15rem; }
+.grille { grid-auto-flow: row dense; }
+
+.ligne-lecteur { grid-column: 1 / -1; min-width: 0; padding-block: 1rem; border-block: 1px solid var(--filet); }
+.lecteur { max-width: 41rem; margin-top: 1rem; }
+.lecteur-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); border: 2px solid var(--fort); border-radius: 6px; overflow: hidden; }
+.lecteur-choix button { min-height: 2.75rem; padding: .4rem .25rem; border: 0; background: #fff; color: var(--fort); font: 600 .95rem/1.2 "Instrument Sans", system-ui, sans-serif; cursor: pointer; }
+.lecteur-choix button + button { border-left: 1px solid var(--fort); }
+.lecteur-choix button[aria-pressed="true"] { background: var(--fort); color: #fff; }
+.lecteur-choix button:focus-visible { outline-offset: -5px; }
+.lecteur-cadre { margin-top: .75rem; }
+.lecteur-cadre iframe { width: 100%; border: 0; border-radius: 10px; background: var(--teinte); }
+.lecteur-invite { padding: 1.5rem 1.25rem; border: 1px solid var(--filet); border-radius: 6px; background: #fff; }
+
+/* Accueil : aperçus */
+.apercu-album { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem; align-self: start; text-decoration: none; color: var(--discret); }
+.apercu-album-titre { margin-top: .6rem; color: var(--fort); font: 400 min(1.1rem, 4.6vw)/1.2 "Young Serif", Georgia, serif; }
+.apercu-album:hover .apercu-album-titre { text-decoration: underline; }
+.apercu-livre { display: grid; gap: .8rem; justify-items: center; }
+.apercu-livre .badge { padding-inline: .6rem; font-size: .85rem; }
 
 /* ---------- Fiches album et livre ---------- */
 .fiche-haut { background: var(--teinte); padding-block: 1.5rem 3.5rem; }
@@ -216,6 +254,17 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 .fidelite-heures .offerte { background: var(--or); color: var(--bordeaux-nuit); }
 
 /* ---------- Contact ---------- */
+.suivre { padding-top: 2.5rem; }
+.suivre-bloc { display: grid; gap: 1.1rem; padding: 1.5rem 1rem; border-radius: 6px; background: var(--teinte); }
+.suivre h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.reseaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr)); gap: .5rem; }
+.reseau {
+  display: grid; justify-items: center; gap: .35rem; padding: .8rem .15rem; border-radius: 6px;
+  background: var(--fort); color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none;
+}
+.reseau:hover { text-decoration: underline; }
+.reseau:focus-visible { outline-color: var(--encre); border-radius: 6px; }
+.reseau .icone { width: 1.6rem; height: 1.6rem; }
 .contact { display: grid; gap: 3rem; }
 .formulaire { display: grid; gap: 1.4rem; }
 .champ { display: grid; gap: .4rem; min-width: 0; }
@@ -234,6 +283,10 @@ site-onde svg { position: absolute; inset: 0; width: 100%; height: 100%; overflo
 
 /* ---------- Écrans plus larges ---------- */
 @media (min-width: 40rem) {
+  .grille-singles { gap: 3rem 2rem; }
+  .suivre-bloc { grid-template-columns: 1fr auto; align-items: center; padding: 1.75rem 2rem; }
+  .reseaux { display: flex; flex-wrap: wrap; }
+  .reseau { display: flex; align-items: center; gap: .6rem; padding: .7rem 1.2rem; font-size: 1rem; }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .livre { grid-template-columns: 13rem minmax(0, 1fr); gap: 3rem; }
   .fiche { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; }

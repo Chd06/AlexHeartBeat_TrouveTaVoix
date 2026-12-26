@@ -9,8 +9,8 @@
    note      : petite phrase facultative
    pochette  : adresse de l'image, ou chemin relatif comme "images/ma-pochette.jpg" ;
                "" affiche un visuel provisoire avec le titre
-   apple     : lien Apple Music (le lecteur intégré en est déduit automatiquement)
-   spotify, deezer, youtube : liens facultatifs, boutons masqués si ""
+   spotify, deezer, apple, youtube : liens de la sortie ; "" masque la plateforme.
+               Les lecteurs intégrés Spotify, Deezer et Apple Music en sont déduits automatiquement.
    titres    : liste des titres ; ajoutez  avec: "Nom"  pour un featuring */
 const MUSIQUE = [
   {
@@ -33,7 +33,9 @@ const MUSIQUE = [
     note: "",
     pochette: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/96/41/92/9641926e-caed-25b1-e06d-3175af6379f1/cover.jpg/600x600bf-60.jpg",
     apple: "https://music.apple.com/ca/album/encore-une-fois-single/6800340066",
-    spotify: "", deezer: "", youtube: "",
+    spotify: "https://open.spotify.com/album/6BQfVFG86I1IX1kWJ1v59J",
+    deezer: "https://www.deezer.com/album/1050743062",
+    youtube: "https://www.youtube.com/watch?v=fe_LTvidi74",
     titres: []
   },
   {
@@ -45,7 +47,9 @@ const MUSIQUE = [
     note: "",
     pochette: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/87/e5/d987e5f6-4ede-9409-bf09-d5ad018fdc23/cover.jpg/600x600bf-60.jpg",
     apple: "https://music.apple.com/ca/album/ton-r%C3%A8gne-single/6776155402",
-    spotify: "", deezer: "", youtube: "",
+    spotify: "https://open.spotify.com/album/61BIAs5Rrh443Lodc2F06W",
+    deezer: "https://www.deezer.com/album/996835231",
+    youtube: "https://www.youtube.com/watch?v=ZpZU_xD5FDQ",
     titres: []
   },
   {
@@ -57,7 +61,9 @@ const MUSIQUE = [
     note: "",
     pochette: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/35/3a/73353ae4-5fbb-6c38-4dab-99fd35bacc62/cover.jpg/600x600bf-60.jpg",
     apple: "https://music.apple.com/ca/album/bon-papa-single/1813174621",
-    spotify: "", deezer: "", youtube: "",
+    spotify: "https://open.spotify.com/album/0EpdLWBMcdQOx8aVw7XCr5",
+    deezer: "https://www.deezer.com/album/753850721",
+    youtube: "https://www.youtube.com/watch?v=-oT0cQ5Bbv8",
     titres: []
   },
   {
@@ -69,7 +75,9 @@ const MUSIQUE = [
     note: "",
     pochette: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7f/07/cf/7f07cf2e-0aae-b6d1-ce57-997b02dac348/cover.jpg/600x600bf-60.jpg",
     apple: "https://music.apple.com/ca/album/il-y-a-de-lespoir/1756694220",
-    spotify: "", deezer: "", youtube: "",
+    spotify: "https://open.spotify.com/album/2PbYuydAH9w2ihEYUfGlkm",
+    deezer: "https://www.deezer.com/album/613558872",
+    youtube: "https://www.youtube.com/playlist?list=PLdLgtkgQaJKxy3dYzjgQBKKiSSrmuYfuI",
     titres: [
       { titre: "Crie" },
       { titre: "Tellement Besoin" },
@@ -92,7 +100,9 @@ const MUSIQUE = [
     note: "",
     pochette: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e5/45/57/e5455736-045a-cb13-3b23-63378cae6537/cover.jpg/600x600bf-60.jpg",
     apple: "https://music.apple.com/ca/album/dieu-de-limpossible-single/1675114183",
-    spotify: "", deezer: "", youtube: "",
+    spotify: "https://open.spotify.com/album/4rgW4GVhIsvWih9YCKB25p",
+    deezer: "https://www.deezer.com/album/412913567",
+    youtube: "https://www.youtube.com/watch?v=ZeKMelZrLTs",
     titres: []
   },
   {
@@ -104,7 +114,9 @@ const MUSIQUE = [
     note: "",
     pochette: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4f/6f/fa/4f6ffa28-b9b0-52c4-948a-b46ef72f19d7/cover.jpg/600x600bf-60.jpg",
     apple: "https://music.apple.com/ca/album/inebranlable/1558864882",
-    spotify: "", deezer: "", youtube: "",
+    spotify: "https://open.spotify.com/album/1YdXqB9LdBIPPRrztW5pCs",
+    deezer: "https://www.deezer.com/album/215271612",
+    youtube: "https://www.youtube.com/playlist?list=PLdLgtkgQaJKwZggncDN8bmWLNzRGVDIkP",
     titres: [
       { titre: "Cris de joie" },
       { titre: "Couverts purifiés" },
