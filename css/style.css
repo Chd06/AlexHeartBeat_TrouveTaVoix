@@ -181,8 +181,8 @@ site-entete { display: contents; }
   -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 calc(50% - 25rem), transparent calc(50% - 20.5rem), transparent calc(50% + 20.5rem), #000 calc(50% + 25rem), #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 calc(50% - 25rem), transparent calc(50% - 20.5rem), transparent calc(50% + 20.5rem), #000 calc(50% + 25rem), #000 88%, transparent); } }
 
 .besoins { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.besoins a { display: block; height: 100%; padding: 1.35rem 1.4rem 1.5rem; background: var(--noir-doux); border: 1px solid var(--filet); border-radius: 3px; text-decoration: none; line-height: 1.45; transition: border-color var(--douce), background-color var(--douce); }
-.besoins a:hover { background: #221F23; border-color: var(--bordeaux-clair); }
+.besoins a, .acces-bloc { display: block; height: 100%; padding: 1.35rem 1.4rem 1.5rem; background: var(--noir-doux); border: 1px solid var(--filet); border-radius: 3px; text-decoration: none; line-height: 1.45; transition: border-color var(--douce), background-color var(--douce); }
+.besoins a:hover, a.acces-bloc:hover { background: #221F23; border-color: var(--bordeaux-clair); }
 .besoin-nom { display: block; margin-bottom: .4rem; font: 500 1.55rem/1.1 var(--serif); color: var(--champagne); }
 
 .offre { display: grid; gap: 1.25rem; padding-block: 2.25rem; border-top: 1px solid var(--filet); outline: none; }
@@ -296,7 +296,11 @@ site-entete { display: contents; }
 
 /* Échanges */
 .contact { display: grid; gap: 3rem; align-items: start; }
-.formulaire { display: grid; gap: 1.35rem 1.25rem; }
+.acces { display: grid; gap: .75rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.acces-liens a { display: block; padding-block: .6rem; }
+.acces-liens li:last-child { margin-bottom: -.6rem; }
+@media (min-width: 48rem) { .acces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.formulaire { display: grid; gap: 1.35rem 1.25rem; outline: none; }
 .champ { display: grid; gap: .45rem; min-width: 0; }
 .champ label { font-weight: 500; }
 .champ input, .champ select, .champ textarea { width: 100%; min-height: 3rem; padding: .7rem .9rem; background: var(--noir-doux); border: 1px solid #7D6D55; border-radius: 2px; transition: border-color var(--douce); }

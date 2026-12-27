@@ -38,7 +38,7 @@ Tant que `web3forms_cle` est vide, le formulaire ouvre un e-mail prérempli. Pou
 
 Menu et pied de page : `js/layout.js`. Couleurs : début de `css/style.css`. Visuels originaux : `images/visuels/`.
 
-Après une modification de `css/` ou `js/`, changez le numéro `?v=2.2.0` dans toutes les pages `.html` pour que les visiteurs reçoivent la nouvelle version. Les fichiers de `data/` n'en ont pas besoin.
+Après une modification de `css/` ou `js/`, changez le numéro `?v=2.3.0` dans toutes les pages `.html` pour que les visiteurs reçoivent la nouvelle version. Les fichiers de `data/` n'en ont pas besoin.
 
 ## Voir le site sur son ordinateur
 
