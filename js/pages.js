@@ -289,6 +289,7 @@ const RENDU = {
     const etat = $("#etat-envoi");
     const c = await CONFIGURATION;
     f.elements.objet.append(...c.objets.map((o) => new Option(o.libelle.replace(/'/g, "’"), o.id)));
+    if (c.utiliser_google_form === true) return afficherGoogleForm(f, c);
     const envoiDirect = Boolean(c.web3forms_cle.trim());
     const libelleBouton = envoiDirect ? "Envoyer le message" : "Préparer l’e-mail";
     const bouton = $("#envoyer");
@@ -368,6 +369,58 @@ const RENDU = {
     });
   }
 };
+
+/* Formulaire de secours : le Google Form remplace celui du site, dont la liste d'objets sert encore à la présélection. */
+async function afficherGoogleForm(f, c) {
+  const zone = document.createElement("section");
+  zone.id = f.id;
+  zone.className = "google-form";
+  zone.tabIndex = -1;
+  zone.setAttribute("aria-label", "Formulaire");
+  zone.innerHTML = `<p><a class="lien" target="_blank" rel="noopener">Ouvrir le formulaire dans un nouvel onglet</a></p>`;
+  f.replaceWith(zone);
+  const lien = $("a", zone);
+
+  // Google attend le libellé exact de son formulaire, avec l'apostrophe droite, tel qu'il figure dans la configuration.
+  const adresseGoogle = (parametres) => {
+    const url = new URL(c.google_form_adresse);
+    const objet = c.objets.find((o) => o.id === f.elements.objet.value);
+    for (const [nom, valeur] of Object.entries(parametres)) url.searchParams.set(nom, valeur);
+    if (objet) {
+      url.searchParams.set("usp", "pp_url");
+      url.searchParams.set(c.google_form_champ_objet, objet.libelle);
+    }
+    return url.href;
+  };
+  // Un cadre neuf à chaque choix : changer son adresse ajouterait une étape au bouton Retour.
+  const afficher = () => {
+    lien.href = adresseGoogle({ hl: "fr" });
+    $("iframe", zone)?.remove();
+    const cadre = document.createElement("iframe");
+    cadre.title = "Formulaire de demande (Google Forms)";
+    cadre.src = adresseGoogle({ embedded: "true", hl: "fr" });
+    // Après l'envoi, Google affiche sa confirmation en haut du cadre : on y ramène le visiteur, resté en bas.
+    cadre.addEventListener("load", () => cadre.addEventListener("load", () => zone.scrollIntoView()), { once: true });
+    zone.append(cadre);
+  };
+
+  await preremplir(f).catch(() => {});
+  afficher();
+
+  $("#acces").addEventListener("click", (e) => {
+    const choix = e.target.closest("[data-choix]");
+    if (!choix || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    // Même objet : le cadre reste en place, avec le texte déjà saisi.
+    if (f.elements.objet.value !== choix.dataset.choix) {
+      f.elements.objet.value = choix.dataset.choix;
+      afficher();
+    }
+    $("#acces-etat").textContent = `Objet choisi : ${f.elements.objet.selectedOptions[0].text}`;
+    zone.focus({ preventScroll: true });
+    zone.scrollIntoView();
+  });
+}
 
 /* Objet et message selon la page d'origine : ?objet=, ?offre=, ?prestation= ou ?lecture= (ancien ?livre=). */
 async function preremplir(f) {

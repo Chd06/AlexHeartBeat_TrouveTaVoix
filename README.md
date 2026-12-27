@@ -34,11 +34,13 @@ Déposez la photo dans `images/` (verticale ou carrée, sujet centré, fond somb
 
 Tant que `web3forms_cle` est vide, le formulaire ouvre un e-mail prérempli. Pour un envoi direct, créez une clé sur web3forms.com avec l'adresse de réception, puis collez-la dans `web3forms_cle`. Cette clé est prévue pour être publique. « Message envoyé » n'apparaît que si le service confirme l'envoi.
 
+Formulaire de secours : passez `utiliser_google_form` à `true` (sans guillemets) pour afficher le Google Form à la place, et à `false` pour revenir au formulaire du site. `google_form_adresse` est l'adresse du formulaire et `google_form_champ_objet` l'identifiant de son champ « Objet de la demande ». Les `libelle` de `objets` doivent rester identiques aux choix du Google Form, apostrophe droite comprise : sinon, l'objet n'est plus présélectionné.
+
 ## Modifier la présentation
 
 Menu et pied de page : `js/layout.js`. Couleurs : début de `css/style.css`. Visuels originaux : `images/visuels/`.
 
-Après une modification de `css/` ou `js/`, changez le numéro `?v=2.3.0` dans toutes les pages `.html` pour que les visiteurs reçoivent la nouvelle version. Les fichiers de `data/` n'en ont pas besoin.
+Après une modification de `css/` ou `js/`, changez le numéro `?v=2.4.0` dans toutes les pages `.html` pour que les visiteurs reçoivent la nouvelle version. Les fichiers de `data/` n'en ont pas besoin.
 
 ## Voir le site sur son ordinateur
 
