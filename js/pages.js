@@ -299,6 +299,17 @@ const RENDU = {
     // Le reste ne doit pas bloquer le formulaire si un fichier manque.
     preremplir(f).catch(() => {});
 
+    // Les accès choisissent l'objet sans recharger la page : le texte déjà saisi est conservé.
+    $("#acces").addEventListener("click", (e) => {
+      const lien = e.target.closest("[data-choix]");
+      if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      f.elements.objet.value = lien.dataset.choix;
+      $("#acces-etat").textContent = `Objet choisi : ${f.elements.objet.selectedOptions[0].text}`;
+      f.focus({ preventScroll: true });
+      f.scrollIntoView();
+    });
+
     const secours = `Vous pouvez aussi écrire à <a href="mailto:${attr(c.email)}">${attr(c.email)}</a>${c.telephone ? ` ou appeler le <a href="${attr(lienTelephone(c.telephone))}">${attr(c.telephone).replace(/ /g, "\u00a0")}</a>` : ""}.`;
     const annoncer = (genre, html) => { etat.className = `etat-envoi ${genre}`; etat.innerHTML = html; };
     const v = (nom) => f.elements[nom].value.trim();

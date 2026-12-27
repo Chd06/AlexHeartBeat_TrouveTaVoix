@@ -12,9 +12,9 @@
   <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2.2.0">
-  <script src="js/layout.js?v=2.2.0" defer></script>
-  <script src="js/pages.js?v=2.2.0" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=2.3.0">
+  <script src="js/layout.js?v=2.3.0" defer></script>
+  <script src="js/pages.js?v=2.3.0" defer></script>
 </head>
 <body data-page="echanges">
   <site-entete></site-entete>
@@ -25,8 +25,20 @@
       <h1>Échanges</h1>
       <p class="chapeau">Chaque projet est unique. Nous sommes à votre écoute pour étudier vos besoins et imaginer ensemble un accompagnement adapté.</p>
     </div>
+    <div class="cadre">
+      <ul class="acces" id="acces" aria-label="Choisir l’objet de la demande">
+        <li><a class="acces-bloc" href="echanges.html?objet=autre#formulaire" data-choix="autre"><span class="besoin-nom">Contact</span><span>Une question, une envie d’échanger</span></a></li>
+        <li><a class="acces-bloc" href="echanges.html?objet=devis#formulaire" data-choix="devis"><span class="besoin-nom">Projets</span><span>Un projet à imaginer ensemble</span></a></li>
+        <li class="acces-bloc"><span class="besoin-nom" id="acces-accompagnement">Accompagnement</span>
+          <ul class="acces-liens" aria-labelledby="acces-accompagnement">
+            <li><a class="lien" href="echanges.html?objet=orientation#formulaire" data-choix="orientation">Orientation professionnelle</a></li>
+            <li><a class="lien" href="echanges.html?objet=bible#formulaire" data-choix="bible">Méditation de la Bible</a></li>
+          </ul></li>
+      </ul>
+      <p class="visuellement-cache" id="acces-etat" role="status"></p>
+    </div>
     <div class="cadre fin-page contact">
-      <form class="formulaire" id="formulaire">
+      <form class="formulaire" id="formulaire" tabindex="-1" aria-label="Formulaire">
         <p class="aide">Tous les champs sont nécessaires, sauf le téléphone.</p>
         <div class="champ"><label for="nom">Nom</label>
           <input id="nom" name="nom" autocomplete="family-name" required></div>
@@ -36,7 +48,7 @@
           <input id="email" name="email" type="email" autocomplete="email" required></div>
         <div class="champ"><label for="telephone">Téléphone (facultatif)</label>
           <input id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
-        <div class="champ champ-large"><label for="objet">Objet</label>
+        <div class="champ champ-large"><label for="objet">Objet de la demande</label>
           <select id="objet" name="objet" required><option value="">Choisissez un objet</option></select></div>
         <div class="champ champ-large"><label for="message">Message</label>
           <textarea id="message" name="message" rows="8" required></textarea></div>
