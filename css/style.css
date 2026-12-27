@@ -70,7 +70,7 @@ h1 + .chapeau { margin-top: 1rem; }
 
 /* En-tête */
 site-entete { display: contents; }
-.entete { position: sticky; top: 0; z-index: 20; background: var(--noir); border-bottom: 1px solid rgb(214 180 122 / .14); }
+.entete { position: sticky; top: 0; z-index: 20; background: var(--noir); }
 .entete-barre { display: flex; align-items: center; justify-content: space-between; min-height: var(--entete); }
 .entete .logo { margin-left: -.6rem; width: 9.75rem; }
 .menu-bouton { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; cursor: pointer; }
@@ -323,7 +323,7 @@ site-entete { display: contents; }
 .reseaux a:hover { text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: .3em; }
 
 /* Pied de page */
-.pied { background: var(--noir); border-top: 1px solid rgb(214 180 122 / .14); padding-block: 2.5rem 2rem; font-size: .9375rem; }
+.pied { background: var(--noir); padding-block: 2.5rem 2rem; font-size: .9375rem; }
 .pied-grille { display: grid; gap: 1.75rem; }
 .pied .logo { width: 13rem; margin-left: -.75rem; }
 .pied nav a { display: inline-block; padding-block: .4rem; text-decoration: none; }
