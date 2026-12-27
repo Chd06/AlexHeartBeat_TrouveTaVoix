@@ -81,6 +81,8 @@ site-entete { display: contents; }
   .menu.ouvert { visibility: visible; opacity: 1; }
   .menu > ul > li { padding-block: .6rem; border-bottom: 1px solid rgb(214 180 122 / .14); }
   .menu > ul > li:last-child { border: 0; }
+  .menu > ul > .menu-contact { padding-top: 1.4rem; }
+  .menu > ul > .menu-contact > a { padding: .6rem 1.75rem; font-size: 1.0625rem; }
   .menu > ul > li > a { display: block; padding-block: .35rem; font: 500 1.75rem/1.3 var(--serif); color: var(--champagne); }
   .sous-menu a { display: block; padding: .6rem 0 .6rem 1.1rem; border-left: 1px solid var(--bordeaux); }
   .menu [aria-current] { text-decoration: underline; text-decoration-color: var(--bordeaux-clair); text-decoration-thickness: 2px; text-underline-offset: .35em; }
@@ -136,13 +138,27 @@ site-entete { display: contents; }
   .carte-texte { max-width: none; padding: 1.5rem 1.6rem 1.7rem; }
   .carte-nom { font-size: clamp(2rem, 3vw, 2.5rem); }
 }
-@media (min-width: 48rem) and (max-width: 59.99rem) { .portes .carte-liste { min-height: 4.4em; } }
+/* Bouton doré des cartes et du menu. Sur une carte, il est purement visuel : toute la carte est le lien. */
+.carte-bouton, .menu > ul > .menu-contact > a { display: inline-block; padding: .4rem 1.35rem; border: 1px solid var(--champagne); border-radius: 2rem; background: none; color: var(--champagne); font: 400 .9375rem/1.4 var(--sans); transition: background-color var(--douce), color var(--douce); }
+.carte-bouton { margin-top: .75rem; }
+.carte:hover .carte-bouton, .menu > ul > .menu-contact > a:hover { background-color: var(--champagne); color: var(--noir); }
+@media (max-width: 47.99rem) { .portes .carte-texte { max-width: 88%; padding-block: .85rem; } .portes .carte-bouton { margin-top: .6rem; padding-block: .2rem; } }
+/* Les trois cartes partagent les mêmes rangées : titres, listes et boutons s'alignent. */
+@media (min-width: 48rem) {
+  .portes .cartes { grid-template-rows: minmax(10rem, 1fr) auto auto auto; row-gap: 0; }
+  .portes li, .portes .carte, .portes .carte-texte { display: grid; grid-template: subgrid / minmax(0, 1fr); justify-content: stretch; }
+  .portes li, .portes .carte { grid-row: 1 / -1; }
+  .portes .carte-texte { grid-row: 2 / -1; }
+  .portes .carte-bouton { justify-self: start; margin-top: 1.1rem; }
+}
 
-.mille { position: relative; isolation: isolate; margin-top: clamp(4rem, 10vw, 8rem); padding-block: clamp(5rem, 13vw, 10rem); text-align: center; }
+.mille { position: relative; isolation: isolate; margin-top: clamp(4rem, 10vw, 8rem); padding-block: clamp(5rem, 13vw, 10rem); }
+.mille-grille { display: grid; gap: 2.5rem; align-items: center; }
+.mille-onde { width: 100%; opacity: .75; }
 .mille::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--noir), rgb(11 11 13 / .45) 45%, var(--noir)), radial-gradient(ellipse 60% 60% at 50% 50%, rgb(11 11 13 / .72), transparent), url("../images/visuels/velours.svg") 50% 50% / cover; }
-.mille h2 { font-size: clamp(2.5rem, 7vw, 5rem); font-style: italic; font-weight: 300; }
-.mille .chapeau { margin: 1.5rem auto 0; color: var(--ivoire); }
-.mille .actions { justify-content: center; }
+.mille h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-style: italic; font-weight: 300; }
+.mille .chapeau { margin: 1.5rem 0 0; color: var(--ivoire); }
+@media (min-width: 48rem) { .mille-grille { grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); } }
 
 /* Trouve Ta Voix : « lighten » garde chaque couleur du logo et laisse le fond de la page remplacer le noir. */
 .logo-ttv { mix-blend-mode: lighten; }

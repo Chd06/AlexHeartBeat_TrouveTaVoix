@@ -72,7 +72,7 @@ customElements.define("site-entete", class extends HTMLElement {
           ? `<li class="menu-groupe">${lienMenu(url, nom, sous)}
               <button class="menu-fleche" type="button" aria-expanded="false" aria-controls="sous-menu-${i}" aria-label="Sous-menu ${nom}"></button>
               <ul class="sous-menu" id="sous-menu-${i}">${sous.map(([u, n]) => `<li>${lienMenu(u, n)}</li>`).join("")}</ul></li>`
-          : `<li>${lienMenu(url, nom)}</li>`).join("")}</ul></nav>
+          : `<li>${lienMenu(url, nom)}</li>`).join("")}<li class="menu-contact"><a href="${adresse("echanges.html")}">Contact</a></li></ul></nav>
       </div></header>`;
     const bouton = this.querySelector(".menu-bouton");
     const menu = this.querySelector(".menu");
