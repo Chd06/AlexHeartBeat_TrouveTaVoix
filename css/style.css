@@ -9,6 +9,8 @@
   --bordeaux: #74253D;
   --bordeaux-clair: #A8405F; /* contour bordeaux « plus lumineux » : survol, focus, sélection */
   --champagne: #D6B47A;
+  --ambre: #E2A24A; /* prélevé dans le logo Trouve Ta Voix */
+  --filet-ambre: rgb(226 162 74 / .5);
   --ivoire: #F1E9DD;
   --ivoire-doux: #BDB4A9;
   --filet: rgb(214 180 122 / .28);
@@ -162,16 +164,25 @@ site-entete { display: contents; }
 
 /* Trouve Ta Voix : « lighten » garde chaque couleur du logo et laisse le fond de la page remplacer le noir. */
 .logo-ttv { mix-blend-mode: lighten; }
-.carte-logo { background: var(--noir); }
+.carte-logo { background: var(--noir); border-color: var(--filet-ambre); }
 .carte-logo .logo-ttv { width: 100%; max-width: 31rem; margin: 0 auto; padding: .5rem 1rem 0; }
 @media (max-width: 47.99rem) { .cartes-hautes .carte { flex-direction: column; align-items: stretch; justify-content: flex-end; } .cartes-hautes .carte-texte { max-width: none; } .cartes-hautes .carte:not(.carte-logo) { min-height: 13rem; } .cartes-hautes .carte-visuel { width: 100%; inset: 0; -webkit-mask: linear-gradient(#000, transparent 85%); mask: linear-gradient(#000, transparent 85%); } }
 @media (min-width: 48rem) { .carte-logo .logo-ttv { flex: 1; min-height: 0; object-fit: contain; } }
-.ttv-tete { display: grid; justify-items: center; padding-top: clamp(1.5rem, 4vw, 3rem); text-align: center; }
+/* Sa page : dans le contenu, le doré du site devient l'ambre du logo. Menu et pied de page ne changent pas. */
+[data-page="offres"] main { --champagne: var(--ambre); --filet: var(--filet-ambre); }
+/* Fond opaque obligatoire : le logo se mélange avec lui. La portée s'efface avant d'atteindre le logo. */
+.ttv-tete { position: relative; isolation: isolate; overflow: hidden; background: var(--noir); padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: 1.5rem; text-align: center; }
+.ttv-tete .cadre { display: grid; justify-items: center; }
 .ttv-tete h1 { width: 100%; max-width: 43rem; }
+.ttv-tete::before, .ttv-tete::after { content: ""; position: absolute; z-index: -1; inset: 0; }
+.ttv-tete::before { background: radial-gradient(closest-side, rgb(226 162 74 / .2), rgb(200 125 50 / .1) 45%, rgb(190 110 40 / .03) 75%, transparent); inset: 0 auto 6% 50%; width: max(100%, min(140%, 70rem)); transform: translateX(-50%); }
+.ttv-tete::after { top: auto; bottom: -1.75rem; height: 8.5rem; opacity: .22; background: url("../images/visuels/portee.svg") 42% 50% / 60rem auto; -webkit-mask: linear-gradient(transparent, #000 35%, #000 50%, transparent 78%); mask: linear-gradient(transparent, #000 35%, #000 50%, transparent 78%); }
+@media (min-width: 60rem) { .ttv-tete::after { inset: 0; height: auto; opacity: .5; background: url("../images/visuels/portee.svg") 50% 45% / max(100%, 80rem) auto no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 calc(50% - 25rem), transparent calc(50% - 20.5rem), transparent calc(50% + 20.5rem), #000 calc(50% + 25rem), #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 calc(50% - 25rem), transparent calc(50% - 20.5rem), transparent calc(50% + 20.5rem), #000 calc(50% + 25rem), #000 88%, transparent); } }
 
 .besoins { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.besoins a { display: block; height: 100%; padding: 1.35rem 1.4rem 1.5rem; background: var(--velours); border: 1px solid transparent; border-radius: 3px; text-decoration: none; line-height: 1.45; transition: border-color var(--douce), background-color var(--douce); }
-.besoins a:hover { background: #5A1A2F; border-color: var(--bordeaux-clair); }
+.besoins a { display: block; height: 100%; padding: 1.35rem 1.4rem 1.5rem; background: var(--noir-doux); border: 1px solid var(--filet); border-radius: 3px; text-decoration: none; line-height: 1.45; transition: border-color var(--douce), background-color var(--douce); }
+.besoins a:hover { background: #221F23; border-color: var(--bordeaux-clair); }
 .besoin-nom { display: block; margin-bottom: .4rem; font: 500 1.55rem/1.1 var(--serif); color: var(--champagne); }
 
 .offre { display: grid; gap: 1.25rem; padding-block: 2.25rem; border-top: 1px solid var(--filet); outline: none; }
